@@ -51,7 +51,7 @@ class ChatRequest(BaseModel):
 
 class Source(BaseModel):
     document: str
-    page: int | None = None
+    pages: list[int] = Field(default_factory=list)
 
 
 class ChatResponse(BaseModel):
