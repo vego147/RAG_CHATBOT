@@ -12,7 +12,7 @@ The system includes:
 ---
 
 
-#INSTALLATION WALKTHROUGH
+# INSTALLATION WALKTHROUGH
 
 https://github.com/user-attachments/assets/0b33b29b-c215-427f-9292-6207870a7c3c
 
