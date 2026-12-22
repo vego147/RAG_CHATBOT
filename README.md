@@ -336,12 +336,4 @@ Before making the chatbot available to customers:
 
 **Production approval:** Retrieval quality, answer accuracy, and abstention behavior must be tested using the client's actual documents and representative customer questions before launch.
 
----
 
-## Support and Handover
-
-The chatbot is designed as a single-company customer support solution.
-
-The client team is responsible for maintaining approved documents, reviewing customer enquiries, protecting access credentials, and maintaining backups.
-
-The chatbot should be reviewed whenever company policies, procedures, or customer support information change.
