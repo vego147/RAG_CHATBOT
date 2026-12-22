@@ -98,79 +98,13 @@ def insufficient_response():
     }
 
 
-# def format_claims(
-#     claims: list,
-#     source_map: dict,
-# ) -> tuple[str, list[dict]]:
-
-#     formatted_claims = []
-#     used_sources = []
-
-#     for claim in claims:
-#         if not isinstance(claim, dict):
-#             continue
-
-#         text = claim.get("text")
-
-#         source_ids = claim.get("source_ids", [])
-
-#         if not isinstance(text, str) or not text.strip():
-#             continue
-
-#         if not isinstance(source_ids, list):
-#             continue
-
-#         valid_sources = []
-
-#         for source_id in source_ids:
-#             if not isinstance(source_id, str):
-#                 continue
-
-#             source = source_map.get(source_id)
-
-#             if source is None:
-#                 continue
-
-#             if source not in valid_sources:
-#                 valid_sources.append(source)
-
-#         # Reject claims without valid supporting references.
-#         if not valid_sources:
-#             continue
-
-#         citations = []
-
-#         for source in valid_sources:
-#             document = source["document"]
-#             page = source["page"]
-
-#             if page is not None:
-#                 citation = (
-#                     f"[Source: {document}, Page {page}]"
-#                 )
-#             else:
-#                 citation = f"[Source: {document}]"
-
-#             if citation not in citations:
-#                 citations.append(citation)
-
-#             if source not in used_sources:
-#                 used_sources.append(source)
-
-#         formatted_claims.append(
-#             f"{text.strip()} {' '.join(citations)}"
-#         )
-
-#     return "\n\n".join(formatted_claims), used_sources
-
-
 def format_claims(
     claims: list,
     source_map: dict,
 ) -> tuple[str, list[dict]]:
 
     formatted_claims = []
-    used_sources = []
+    grouped_sources = {}
     seen_sources = set()
 
     for claim in claims:
@@ -212,16 +146,85 @@ def format_claims(
         formatted_claims.append(text.strip())
 
         for source in valid_sources:
-            source_key = (
-                source["document"],
-                source["page"],
-            )
+            document = source["document"]
+            page = source["page"]
+        
+            if document not in grouped_sources:
+                grouped_sources[document] = []
+        
+            if page is not None and page not in grouped_sources[document]:
+                grouped_sources[document].append(page)
 
-            if source_key not in seen_sources:
-                seen_sources.add(source_key)
-                used_sources.append(source)
+    used_sources = [
+        {
+            "document": document,
+            "pages": sorted(set(pages)),
+        }
+        for document, pages in grouped_sources.items()
+    ]
 
     return "\n\n".join(formatted_claims), used_sources
+
+
+
+# def format_claims(
+#     claims: list,
+#     source_map: dict,
+# ) -> tuple[str, list[dict]]:
+
+#     formatted_claims = []
+#     used_sources = []
+#     seen_sources = set()
+
+#     for claim in claims:
+#         if not isinstance(claim, dict):
+#             raise RuntimeError("Invalid claim structure.")
+
+#         text = claim.get("text")
+#         source_ids = claim.get("source_ids")
+
+#         if not isinstance(text, str) or not text.strip():
+#             raise RuntimeError("Claim contains invalid text.")
+
+#         if not isinstance(source_ids, list) or not source_ids:
+#             raise RuntimeError(
+#                 "Every factual claim must have source references."
+#             )
+
+#         valid_sources = []
+
+#         for source_id in source_ids:
+#             if not isinstance(source_id, str):
+#                 raise RuntimeError("Invalid source ID.")
+
+#             source = source_map.get(source_id)
+
+#             if source is None:
+#                 raise RuntimeError(
+#                     f"Claim references an unknown source ID: {source_id}"
+#                 )
+
+#             if source not in valid_sources:
+#                 valid_sources.append(source)
+
+#         if not valid_sources:
+#             raise RuntimeError(
+#                 "Claim has no valid supporting sources."
+#             )
+
+#         formatted_claims.append(text.strip())
+
+#         for source in valid_sources:
+#             source_key = (
+#                 source["document"],
+#                 source["page"],
+#             )
+
+#             if source_key not in seen_sources:
+#                 seen_sources.add(source_key)
+#                 used_sources.append(source)
+
+#     return "\n\n".join(formatted_claims), used_sources
 
 
 def generate_answer(
