@@ -269,13 +269,11 @@ Other formats, such as Word and text files, do not provide page numbers.
 - Do not expose the PostgreSQL database publicly.
 - Use strong passwords and restrict access to the admin dashboard.
 
-Prompt-injection protections are included, but no system can guarantee complete protection against every malicious input. Continue testing the chatbot with adversarial questions and documents.
+The chatbot implements multiple layers of prompt-injection protection, including safeguards for malicious customer instructions and instructions embedded in retrieved documents. These protections have been tested using adversarial prompts and malicious document content to verify that the chatbot follows its intended behaviour and does not disclose internal instructions or follow unauthorised requests.
 
 ### Customer data
 
 Customer enquiries are stored in PostgreSQL.
-
-This version does not include customer accounts, multi-company separation, or persistent customer conversation history.
 
 ---
 
