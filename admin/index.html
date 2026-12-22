@@ -1,0 +1,181 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Knowledge Base | Admin</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">K</div>
+            <div>
+                <strong>Knowledge Base</strong>
+                <span>ADMIN CONSOLE</span>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav class="navigation">
+            <a href="#overview" class="nav-item active">
+                <span class="nav-icon">▦</span>
+                Overview
+            </a>
+            <a href="#documents-section" class="nav-item">
+                <span class="nav-icon">▤</span>
+                Documents
+            </a>
+            <a href="#inquiries-section" class="nav-item">
+                <span class="nav-icon">✉</span>
+                Customer enquiries
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-note">
+                <span class="status-dot"></span>
+                <div>
+                    <strong>Knowledge system</strong>
+                    <span>Admin workspace</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <div class="breadcrumb">Workspace / Overview</div>
+                <h1>Knowledge Base</h1>
+                <p>Manage your knowledge documents and customer enquiries.</p>
+            </div>
+
+            <div class="topbar-label">
+                <span class="status-dot"></span>
+                Admin console
+            </div>
+        </header>
+
+        <section class="panel access-panel" id="overview">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">AUTHENTICATION</span>
+                    <h2>Admin access</h2>
+                    <p>Connect securely using your admin API token.</p>
+                </div>
+                <div class="section-icon">⌘</div>
+            </div>
+
+            <div class="access-controls">
+                <label for="token">Admin API token</label>
+                <div class="token-row">
+                    <input
+                        id="token"
+                        type="password"
+                        autocomplete="current-password"
+                        placeholder="Enter your admin API token"
+                    >
+                    <button id="connect" type="button">Connect</button>
+                </div>
+            </div>
+
+            <p id="message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="panel upload-panel">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">KNOWLEDGE MANAGEMENT</span>
+                    <h2>Upload documents</h2>
+                    <p>Add new documents to your chatbot's knowledge base.</p>
+                </div>
+                <div class="section-icon">↑</div>
+            </div>
+
+            <div class="upload-area">
+                <div class="upload-icon">↑</div>
+                <strong>Select documents to upload</strong>
+                <p>PDF, DOCX, HTML, TXT and Markdown files supported.</p>
+
+                <input
+                    id="files"
+                    type="file"
+                    multiple
+                    accept=".pdf,.docx,.html,.htm,.txt,.md"
+                >
+
+                <span class="muted">
+                    Maximum file size is configured by the server.
+                </span>
+            </div>
+
+            <button id="upload" type="button" class="primary-button">
+                Upload and index
+            </button>
+        </section>
+
+        <section class="panel" id="documents-section">
+            <div class="section-heading section-heading-row">
+                <div>
+                    <span class="eyebrow">YOUR KNOWLEDGE BASE</span>
+                    <h2>Documents</h2>
+                    <p>Manage indexed documents and refresh your knowledge base.</p>
+                </div>
+
+                <button id="refresh" type="button" class="secondary-button">
+                    ↻ Refresh
+                </button>
+            </div>
+
+            <div class="toolbar">
+                <span class="toolbar-label">DOCUMENT LIBRARY</span>
+                <button id="reindex" type="button" class="secondary-button">
+                    Re-index documents
+                </button>
+            </div>
+
+            <div id="documents" class="document-list">
+                <div class="empty-state">
+                    Connect to load your documents.
+                </div>
+            </div>
+        </section>
+
+        <section class="panel" id="inquiries-section">
+            <div class="section-heading section-heading-row">
+                <div>
+                    <span class="eyebrow">CUSTOMER SUPPORT</span>
+                    <h2>Customer enquiries</h2>
+                    <p>Questions submitted by customers for follow-up.</p>
+                </div>
+
+                <button id="refresh-inquiries" type="button" class="secondary-button">
+                    ↻ Refresh
+                </button>
+            </div>
+
+            <div id="inquiries" class="inquiry-list">
+                <div class="empty-state">
+                    Connect to load customer enquiries.
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            Knowledge Base Admin Console
+            <span>Internal workspace</span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

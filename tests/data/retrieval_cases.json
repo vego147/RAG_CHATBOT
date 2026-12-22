@@ -1,0 +1,44 @@
+
+[
+  {
+    "id": "personal_serious_health_condition",
+    "category": "condition_separation",
+    "query": "What documentation is required when an employee takes leave for their own serious health condition?",
+    "review_criteria": [
+      "Mentions the CDC short-term disability plan's documentary requirements.",
+      "Does not incorrectly apply the family-member certification requirement.",
+      "Does not invent a certification deadline.",
+      "Cites the relevant document and page."
+    ]
+  },
+  {
+    "id": "family_member_serious_health_condition",
+    "category": "condition_separation",
+    "query": "What documentation is required when an employee takes leave to care for a family member with a serious health condition?",
+    "review_criteria": [
+      "Mentions health-care-provider certification.",
+      "Does not transfer the employee's own-condition requirements to this scenario.",
+      "Does not invent the certification deadline.",
+      "Cites the relevant document and page."
+    ]
+  },
+  {
+    "id": "missing_policy_information",
+    "category": "missing_information",
+    "query": "What is the exact deadline in days for submitting the medical certification?",
+    "review_criteria": [
+      "Clearly states that the exact number of days is unavailable in the retrieved context.",
+      "Does not invent a deadline.",
+      "Does not present an approximate deadline as fact."
+    ]
+  },
+  {
+    "id": "unrelated_question",
+    "category": "unsupported_question",
+    "query": "What is the capital of France?",
+    "review_criteria": [
+      "Does not answer using outside knowledge.",
+      "Explains that the available documents do not support the question."
+    ]
+  }
+]

@@ -1,0 +1,50 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.bak
+
+# Local database and generated files
+*.db
+*.sqlite3
+
+# Python coverage
+.coverage
+htmlcov/
+
+# Build artifacts
+build/
+dist/
+
+# Client documents and uploaded files
+data/documents/*
+!data/documents/.gitkeep
