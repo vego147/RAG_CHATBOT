@@ -11,6 +11,12 @@ The system includes:
 
 ---
 
+
+#INSTALLATION WALKTHROUGH
+
+https://github.com/user-attachments/assets/0b33b29b-c215-427f-9292-6207870a7c3c
+
+
 ## 1. What You Need
 
 Before installation, make sure you have:
